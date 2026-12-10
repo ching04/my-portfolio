@@ -1,0 +1,803 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Virtual Assistant Portfolio</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+        /* ===== GENERAL STYLE ===== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #faf8ff;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        :root {
+            --primary: #8b5cf6;
+            --secondary: #ede9fe;
+            --dark: #2d2345;
+            --white: #ffffff;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            color: var(--dark);
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .section-description {
+            text-align: center;
+            color: #777;
+            margin-bottom: 40px;
+        }
+
+        /* ===== NAVIGATION ===== */
+
+        header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 0;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .menu-btn {
+            display: none;
+            font-size: 25px;
+            border: none;
+            background: none;
+            cursor: pointer;
+        }
+
+        /* ===== HOME ===== */
+
+        .hero {
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(
+                135deg, #faf8ff, #ede9fe
+            );
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .hero-text h1 {
+            font-size: 45px;
+            line-height: 1.3;
+            color: var(--dark);
+            margin: 15px 0;
+        }
+
+        .hero-text h1 span {
+            color: var(--primary);
+        }
+
+        .hero-text p {
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        .tagline {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .hero-image {
+            flex: 1;
+            text-align: center;
+        }
+
+        .hero-image img {
+            width: 280px;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 8px solid white;
+            box-shadow: 0 10px 30px rgba(139,92,246,0.2);
+        }
+
+        /* ===== BUTTONS ===== */
+
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-right: 10px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #6d28d9;
+            transform: translateY(-3px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            color: white;
+        }
+
+        /* ===== ABOUT ===== */
+
+        .about {
+            background: white;
+        }
+
+        .about-content {
+            max-width: 800px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .about-content p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        /* ===== SERVICES ===== */
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+            transition: 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px rgba(139,92,246,0.12);
+        }
+
+        .service-card .icon {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .service-card h3 {
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+
+        .service-card p {
+            color: #777;
+            font-size: 14px;
+        }
+
+        /* ===== SKILLS ===== */
+
+        .skills {
+            background: white;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .skill {
+            background: var(--secondary);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        /* ===== PORTFOLIO ===== */
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .portfolio-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: 0.3s;
+        }
+
+        .portfolio-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .portfolio-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .portfolio-info {
+            padding: 20px;
+        }
+
+        .portfolio-info h3 {
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+
+        .portfolio-info p {
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .project-link {
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        /* ===== CONTACT ===== */
+
+        .contact {
+            background: var(--secondary);
+        }
+
+        .contact-box {
+            text-align: center;
+            max-width: 650px;
+            margin: auto;
+        }
+
+        .contact-box p {
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        /* ===== FOOTER ===== */
+
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 25px;
+            font-size: 14px;
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+
+        @media (max-width: 768px) {
+
+            .hero-content {
+                flex-direction: column-reverse;
+                text-align: center;
+            }
+
+            .hero-text h1 {
+                font-size: 32px;
+            }
+
+            .hero-image img {
+                width: 200px;
+                height: 200px;
+            }
+
+            .services-grid,
+            .skills-grid,
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .menu-btn {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 65px;
+                left: 0;
+                width: 100%;
+                background: white;
+                padding: 20px;
+                text-align: center;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            section {
+                padding: 60px 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ===== NAVIGATION ===== -->
+
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">My VA Portfolio</div>
+
+                <button class="menu-btn" id="menuBtn"
+                        aria-label="Toggle navigation"
+                        aria-expanded="false">
+                    ☰
+                </button>
+
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#portfolio">Portfolio</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===== HOME ===== -->
+
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+
+                <div class="hero-text">
+                    <p class="tagline">
+                        HELLO! WELCOME TO MY PORTFOLIO
+                    </p>
+
+                    <h1>
+                        Hi, I'm <span>Sancha</span><br>
+                        Virtual Assistant
+                    </h1>
+
+                    <p>
+                        I help business owners stay organized,
+                        manage daily tasks, and improve productivity
+                        through reliable virtual assistance.
+                    </p>
+
+                    <a href="#portfolio" class="btn">
+                        View My Work
+                    </a>
+
+                    <a href="#contact" class="btn btn-outline">
+                        Contact Me
+                    </a>
+                </div>
+
+                <div class="hero-image">
+                    <!-- Replace with your own photo -->
+                    <img src="ching1.jpeg"
+                         alt="My profile photo">
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ABOUT ===== -->
+
+    <section class="about" id="about">
+        <div class="container">
+
+            <h2 class="section-title">About Me</h2>
+
+            <p class="section-description">
+                Get to know me and what I can offer.
+            </p>
+
+            <div class="about-content">
+                <p>
+                    I am an organized, detail-oriented, and motivated
+                    Virtual Assistant with skills in administrative
+                    support, data entry, document preparation,
+                    email management, and basic web design.
+                </p>
+
+                <p>
+                    I am comfortable working with Microsoft Office,
+                    Google Workspace, Canva, and HTML/CSS.
+                    I am continuously improving my skills to provide
+                    efficient and reliable support to clients.
+                </p>
+
+                <p>
+                    My goal is to help businesses save time,
+                    stay organized, and focus on their growth.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ===== SERVICES ===== -->
+
+    <section id="services">
+        <div class="container">
+
+            <h2 class="section-title">My Services</h2>
+
+            <p class="section-description">
+                Sample services I can offer.
+            </p>
+
+            <div class="services-grid">
+
+                <div class="service-card">
+                    <div class="icon">📊</div>
+                    <h3>Data Entry</h3>
+                    <p>
+                        Data encoding, spreadsheet organization,
+                        data formatting, and record management.
+                    </p>
+                </div>
+
+                <div class="service-card">
+                    <div class="icon">📧</div>
+                    <h3>Email Management</h3>
+                    <p>
+                        Inbox organization, email sorting,
+                        drafting responses, and follow-up tracking.
+                    </p>
+                </div>
+
+                <div class="service-card">
+                    <div class="icon">🛒</div>
+                    <h3>E-commerce Support</h3>
+                    <p>
+                        Sample product listing, product information
+                        organization, and order tracking.
+                    </p>
+                </div>
+
+                <div class="service-card">
+                    <div class="icon">📝</div>
+                    <h3>Administrative Support</h3>
+                    <p>
+                        Document preparation, file organization,
+                        scheduling, and basic reports.
+                    </p>
+                </div>
+
+                <div class="service-card">
+                    <div class="icon">🎨</div>
+                    <h3>Canva Design</h3>
+                    <p>
+                        Simple social media posts, presentations,
+                        flyers, and promotional materials.
+                    </p>
+                </div>
+
+                <div class="service-card">
+                    <div class="icon">💻</div>
+                    <h3>Basic Web Design</h3>
+                    <p>
+                        Simple webpage creation and editing
+                        using HTML and CSS.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SKILLS ===== -->
+
+    <section class="skills" id="skills">
+        <div class="container">
+
+            <h2 class="section-title">My Skills & Tools</h2>
+
+            <p class="section-description">
+                Tools and skills I am familiar with.
+            </p>
+
+            <div class="skills-grid">
+
+                <div class="skill">Microsoft Word</div>
+                <div class="skill">Microsoft Excel</div>
+                <div class="skill">Google Sheets</div>
+                <div class="skill">Google Workspace</div>
+                <div class="skill">Canva</div>
+                <div class="skill">Email Management</div>
+                <div class="skill">Data Entry</div>
+                <div class="skill">HTML & CSS</div>
+                <div class="skill">Online Research</div>
+                <div class="skill">File Organization</div>
+                <div class="skill">Product Listing</div>
+                <div class="skill">Basic JavaScript</div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PORTFOLIO ===== -->
+
+    <section id="portfolio">
+        <div class="container">
+
+            <h2 class="section-title">My Sample Works</h2>
+
+            <p class="section-description">
+                Practice projects created to demonstrate my skills.
+            </p>
+
+            <div class="portfolio-grid">
+
+                <div class="portfolio-card">
+                    <img src="https://placehold.co/600x400/ede9fe/6d28d9?text=Data+Entry+Sample"
+                         alt="Data entry sample">
+
+                    <div class="portfolio-info">
+                        <h3>Data Entry Spreadsheet</h3>
+                        <p>
+                            Organized a sample product database
+                            using Google Sheets with sorting
+                            and formatting.
+                        </p>
+                        <a href="https://docs.google.com/spreadsheets/d/1VPqnEH1Vv0N9AvSKUQwO4ploBZBt2HXUOxMqqtKPig8/edit?usp=sharing" target="_blank" class="project-link">
+                            View Project →
+                        </a>
+                    </div>
+                </div>
+
+                <div class="portfolio-card">
+                    <img src="https://placehold.co/600x400/fce7f3/be185d?text=Canva+Design"
+                         alt="Canva design sample">
+
+                    <div class="portfolio-info">
+                        <h3>Social Media Design</h3>
+                        <p>
+                            Created sample promotional graphics
+                            using Canva for a small business.
+                        </p>
+                        <a href="#" class="project-link">
+                            View Project →
+                        </a>
+                    </div>
+                </div>
+
+                <div class="portfolio-card">
+                    <img src="https://placehold.co/600x400/dbeafe/1d4ed8?text=Product+Listing"
+                         alt="Product listing sample">
+
+                    <div class="portfolio-info">
+                        <h3>E-commerce Product Listing</h3>
+                        <p>
+                            Prepared sample product details,
+                            descriptions, and pricing in a
+                            spreadsheet.
+                        </p>
+                        <a href="#" class="project-link">
+                            View Project →
+                        </a>
+                    </div>
+                </div>
+
+                <div class="portfolio-card">
+                    <img src="https://placehold.co/600x400/dcfce7/15803d?text=Email+Management"
+                         alt="Email management sample">
+
+                    <div class="portfolio-info">
+                        <h3>Email Management Sample</h3>
+                        <p>
+                            Created a sample inbox organization
+                            system with labels and follow-up tasks.
+                        </p>
+                        <a href="#" class="project-link">
+                            View Project →
+                        </a>
+                    </div>
+                </div>
+
+                <div class="portfolio-card">
+                    <img src="https://placehold.co/600x400/fef3c7/b45309?text=Admin+Support"
+                         alt="Administrative support sample">
+
+                    <div class="portfolio-info">
+                        <h3>Administrative Report</h3>
+                        <p>
+                            Prepared a sample professional report
+                            using Microsoft Word.
+                        </p>
+                        <a href="#" class="project-link">
+                            View Project →
+                        </a>
+                    </div>
+                </div>
+
+                <div class="portfolio-card">
+                    <img src="https://placehold.co/600x400/e0e7ff/4338ca?text=HTML+CSS+Website"
+                         alt="HTML CSS website sample">
+
+                    <div class="portfolio-info">
+                        <h3>Basic Website Design</h3>
+                        <p>
+                            Designed a responsive webpage
+                            using HTML, CSS, and basic JavaScript.
+                        </p>
+                        <a href="#" class="project-link">
+                            View Project →
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+
+    <section class="contact" id="contact">
+        <div class="container">
+
+            <div class="contact-box">
+
+                <h2 class="section-title">
+                    Let's Work Together!
+                </h2>
+
+                <p>
+                    I am open to part-time opportunities
+                    and freelance projects. Feel free to
+                    contact me for virtual assistance.
+                </p>
+
+                <!-- Replace with your email address -->
+                <a href="mailto:your.email@example.com"
+                   class="btn">
+                    Email Me
+                </a>
+
+                <!-- Replace with your LinkedIn URL -->
+                <a href="https://www.linkedin.com/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="btn btn-outline">
+                    LinkedIn
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+
+    <footer>
+        <p>
+            © <span id="year"></span> Sancha's VA Portfolio.
+            All Rights Reserved.
+        </p>
+        <p>Designed with HTML, CSS & JavaScript</p>
+    </footer>
+
+    <!-- ===== JAVASCRIPT ===== -->
+
+    <script>
+
+        // 1. Mobile navigation menu
+
+        const menuBtn = document.getElementById("menuBtn");
+        const navLinks = document.getElementById("navLinks");
+
+        menuBtn.addEventListener("click", function() {
+
+            navLinks.classList.toggle("active");
+
+            const isOpen = navLinks.classList.contains("active");
+
+            menuBtn.setAttribute("aria-expanded", isOpen);
+
+        });
+
+        // 2. Close menu after clicking a navigation link
+
+        const links = document.querySelectorAll(".nav-links a");
+
+        links.forEach(function(link) {
+
+            link.addEventListener("click", function() {
+
+                navLinks.classList.remove("active");
+
+                menuBtn.setAttribute("aria-expanded", false);
+
+            });
+
+        });
+
+        // 3. Automatically update the footer year
+
+        const year = new Date().getFullYear();
+
+        document.getElementById("year").textContent = year;
+
+    </script>
+
+</body>
+</html>
